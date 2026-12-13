@@ -1,0 +1,11 @@
+{
+  "items": 100,
+  "swap_conflicts": 13,
+  "reference_round_conflicts": 13,
+  "overlap": 9,
+  "unique_conflict_items": 17,
+  "independently_human_reviewed": 0,
+  "human_review_status": "required_not_performed",
+  "cohen_kappa": null,
+  "instruction": "This queue reveals system routes and judge votes. Keep it separate from blind calibration; an independent reviewer must record blind calibration decisions first."
+}

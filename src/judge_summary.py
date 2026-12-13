@@ -11,6 +11,8 @@ def main():
     parser.add_argument('--translations', default='results/judge_sample_translations.csv')
     parser.add_argument('--prefix', default='results/judge')
     parser.add_argument('--out', default='results/judge_summary.json')
+    parser.add_argument('--human-status', choices=('not_collected', 'not_performed'), default='not_collected',
+                        help='Disclosure only; human labels are never inferred from LLM votes')
     args = parser.parse_args()
     translations = indexed(args.translations)
     validate_rows(list(translations.values()), single_direction=True)
@@ -40,10 +42,12 @@ def main():
         item['reference_conflict'] = item['round1'] != item['round3']
         items.append(item)
     result = dict(direction=next(iter(translations.values()))['direction'], items=len(items),
-                  human_evaluation_status='pending; not inferred from LLM votes',
+                  human_evaluation_status=args.human_status,
                   cohen_kappa=None,
                   swap_conflicts=sum(r['swap_conflict'] for r in items),
-                  reference_round_conflicts=sum(r['reference_conflict'] for r in items))
+                  reference_round_conflicts=sum(r['reference_conflict'] for r in items),
+                  overlapping_conflicts=sum(r['swap_conflict'] and r['reference_conflict'] for r in items),
+                  unique_conflict_items=sum(r['swap_conflict'] or r['reference_conflict'] for r in items))
     for number in (1, 2, 3):
         counts = Counter(row[f'round{number}'] for row in items)
         result[f'round{number}'] = {label: counts[label] for label in ('direct', 'pivot', 'tie', 'review')}

@@ -12,6 +12,6 @@
   "limitations": [
     "Same model family, separate contexts",
     "Exact snapshot and sampling settings not exposed",
-    "Human calibration pending"
+    "Required independent human calibration not performed"
   ]
 }

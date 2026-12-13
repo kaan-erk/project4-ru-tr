@@ -6,6 +6,14 @@ This project compares Russian → Turkish translation with Russian → English �
 Turkish translation using the same NLLB checkpoint. It measures whether the
 English intermediate preserves or loses source meaning.
 
+## Problem and course requirements
+
+Our motivating use case is Turkish readers accessing Russian-language public information. Names, quantities and limiting clauses must survive translation. The experiment tests whether an English intermediate helps or loses those details on a general-domain benchmark, without claiming a deployment or user study.
+
+The team confirmed the course Project 4 sheet is complete. The exact lecture record-table template was not supplied. See [requirement status](docs/REQUIREMENT_CHECKLIST.md), [run records](docs/RUN_RECORDS.md) and [17 flagged conflicts](docs/CONFLICT_REVIEW.md). **Independent human calibration and bilingual conflict adjudication are required baselines that remain incomplete.**
+
+The revised [five-slide presentation](presentations/NL_Pioneers_Project4_Final.pptx) and [short English speaking script](docs/SLIDE_SCRIPT.md) focus on results, source-meaning errors and the unresolved human-validation requirement.
+
 ## Experimental design
 
 | Setting | Value |
@@ -18,11 +26,10 @@ English intermediate preserves or loses source meaning.
 | Input / output limits | 512 source tokens / 512 new tokens per call |
 | Final inference | Float32, RTX 4070; batch 8 then 2 (recorded memory adjustment) |
 | Automatic evaluation | All 1,012 FLORES+ devtest IDs; corpus BLEU and chrF++ |
-| Detailed review | Same 100 source-only random IDs in all three LLM rounds and human review |
+| Detailed review | Same 100 source-only random IDs in all three LLM rounds; human review not performed |
 | Review sampling | Uniform without replacement, seed 8317; frozen source checksum |
 
-Full test BLEU: direct **13.5826**, pivot **14.5534**. Three independent contexts completed 100 judgments each; swap/reference conflicts: 13/13. `docs/RESULTS.md` contains the experiment report. Human decisions
-and Cohen kappa remain pending until the independent bilingual review is returned.
+Full test BLEU: direct **13.5826**, pivot **14.5534**. Three independent contexts completed 100 judgments each; swap/reference conflicts: 13/13, with 9 overlapping and 17 distinct items. `docs/RESULTS.md` contains the experiment report. **Required human calibration was not performed.** No independent bilingual reviewer is available and no Cohen kappa estimate exists.
 The three LLM sessions are separate contexts of the same model family, not three
 different models or statistically independent replications.
 
@@ -89,7 +96,7 @@ preregistered experiment.
 See `EVALUATION_PROTOCOL.md`. Three fresh LLM sessions evaluate the same blind
 sample: round 1 source + candidates, round 2 swapped candidates, round 3 source +
 candidates + reference. Judges provide a choice and source-span evidence.
-The independent Russian–Turkish reviewer receives only the human blind form,
+If an independent Russian–Turkish reviewer becomes available, provide only the human blind form,
 without system mapping, LLM votes or automatic scores.
 
 ```powershell

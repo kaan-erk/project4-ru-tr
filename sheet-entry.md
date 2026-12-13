@@ -1,3 +1,18 @@
-Dataset: FLORES+ Russian (`rus_Cyrl`)–Turkish (`tur_Latn`), dev and devtest: https://huggingface.co/datasets/openlanguagedata/flores_plus | OPUS Infopankki Russian–Turkish (`ru-tr`) public-information corpus: https://huggingface.co/datasets/Helsinki-NLP/opus_infopankki | Separately transcribed InfoFinland diagnostic pairs: https://infofinland.fi/ru/moving-to-finland/non-eu-citizens/work-in-finland and https://infofinland.fi/tr/moving-to-finland/non-eu-citizens/work-in-finland
+# Project 4 class-sheet entry
 
-Corpus Size (parallel sentences): FLORES+ devtest: 1,012 aligned Russian–Turkish sentence IDs (test); FLORES+ dev: 997 aligned IDs (development); OPUS Infopankki ru-tr: 42,587 published source sentence pairs (train split); 8 separately collected InfoFinland diagnostic pairs (pending bilingual review). Model fine-tuning: 0 pairs. Published split sizes are not local download or completed experiment counts.
+Status: the team confirmed the shared class sheet is already complete. The remote entry was not independently audited. The following is a clean record of the actual experiment, not proof of a new submission.
+
+- Team: NL Pioneers
+- Source language: Russian (`rus_Cyrl`)
+- Target language: Turkish (`tur_Latn`)
+- Pivot language: English (`eng_Latn`)
+- Dataset: [FLORES+](https://huggingface.co/datasets/openlanguagedata/flores_plus)
+- Evaluated corpus: 1,012 aligned devtest sentence pairs
+- Separate development corpus: 997 dev sentence pairs
+- Additional training by this group: 0 pairs
+- Detailed review: 100 preselected test IDs, three LLM rounds, 300 decisions
+- Evaluation: corpus BLEU, chrF++, exploratory paired bootstrap, source-aware LLM preferences and conflict counts
+- Human calibration: required but not performed; Cohen kappa unavailable
+- Repository: https://github.com/kaan-erk/project4-ru-tr
+
+OPUS Infopankki was documented as an alternative but was not used for the main experiment. The eight provisional InfoFinland pairs were separate diagnostics, not the main dataset or a verified human test set. Language-pair uniqueness/rarity was not independently checked in the shared sheet.

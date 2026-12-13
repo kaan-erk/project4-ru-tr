@@ -133,6 +133,29 @@ class PipelineTests(unittest.TestCase):
             write_json(path, {'bad': float('nan')})
         self.assertEqual(json.loads(path.read_text()), {'valid': True})
 
+    def test_conflict_queue_counts_unique_items_and_preserves_real_adjudication(self):
+        path, _ = self.translations()
+        items = self.folder / 'items.csv'
+        write_csv(items, [dict(id='0', round1='direct', round2='pivot', round3='pivot'),
+                          dict(id='1', round1='tie', round2='tie', round3='direct'),
+                          dict(id='2', round1='pivot', round2='pivot', round3='pivot')],
+                  ['id', 'round1', 'round2', 'round3'])
+        prefix = str(self.folder / 'conflicts')
+        self.command('prepare_conflicts.py', '--translations', path, '--items', items, '--out-prefix', prefix)
+        summary = json.loads(Path(prefix + '.json').read_text(encoding='utf-8'))
+        self.assertEqual(summary['swap_conflicts'], 1)
+        self.assertEqual(summary['reference_round_conflicts'], 2)
+        self.assertEqual(summary['overlap'], 1)
+        self.assertEqual(summary['unique_conflict_items'], 2)
+        self.assertEqual(summary['independently_human_reviewed'], 0)
+        rows = read_csv(prefix + '.csv')
+        self.assertTrue(all(not r['human_adjudication'] for r in rows))
+        rows[0]['human_adjudication'] = 'fixture: human record must be preserved'
+        write_csv(prefix + '.csv', rows, rows[0].keys())
+        before = Path(prefix + '.csv').read_bytes()
+        self.command('prepare_conflicts.py', '--translations', path, '--items', items, '--out-prefix', prefix, ok=False)
+        self.assertEqual(Path(prefix + '.csv').read_bytes(), before)
+
     def test_frozen_dataset_is_reused_and_tampering_rejected(self):
         folder = self.folder / 'flores'
         manifest = dict(repository='openlanguagedata/flores_plus', revision='frozen')

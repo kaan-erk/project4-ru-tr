@@ -1,0 +1,43 @@
+{
+  "team": "NL Pioneers",
+  "as_of": "2026-12-13",
+  "basis": "Course announcement supplied by the team and inspected in Blackboard",
+  "shared_sheet": {
+    "status": "team_confirmed_complete",
+    "independently_inspected": false,
+    "action": "No edits requested after user confirmation"
+  },
+  "non_english_direction": {
+    "status": "done",
+    "source": "Russian",
+    "target": "Turkish",
+    "uniqueness_and_rarity": "Class-sheet reservation/rarity not independently verified; no quantitative rarity claim"
+  },
+  "same_inputs_and_checkpoint": "done",
+  "language_tags": "done",
+  "english_intermediates": "saved",
+  "decoding_records": "done",
+  "corpus_bleu": "done",
+  "beyond_bleu": "chrF++, source-aware three-round LLM review, exploratory paired bootstrap",
+  "three_rounds": {
+    "status": "done",
+    "items_per_round": 100,
+    "rounds": 3
+  },
+  "independent_human_calibration": {
+    "status": "required_not_performed",
+    "reason": "No independent bilingual reviewer available, confirmed by the team",
+    "genuine_human_decisions": 0,
+    "cohen_kappa": null
+  },
+  "conflict_adjudication": {
+    "status": "required_not_performed",
+    "flagged_unique_items": 17,
+    "human_adjudications": 0,
+    "prepared": "Unblinded queue and clearly labelled automated inspection notes"
+  },
+  "problem_motivation": "documented as a motivating use case, not a user study",
+  "problems_and_fixes": "documented in report, run records and revised presentation",
+  "lecture_record_table_template": "not independently checked; announcement-derived records provided",
+  "overall_baseline_status": "incomplete: required human calibration and bilingual conflict adjudication are missing"
+}
