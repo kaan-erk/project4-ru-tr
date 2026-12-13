@@ -1,14 +1,13 @@
 # Kaan Erk Toraman
 
-- Öğrenci numarası: 220901564
-- GitHub kullanıcı adı: kaan-erk
-- Proje: Project 4 — Russian → Turkish direct versus English pivot
+- Student ID: 220901564
+- GitHub username: [kaan-erk](https://github.com/kaan-erk)
+- Project: Project 4 — Russian → Turkish direct versus English pivot
 
-## Doğrulanan katkılar
+## Contributions
 
-- Proje kapsamının ve teslim önceliklerinin belirlenmesi.
-- Hugging Face hesabıyla FLORES+ veri erişiminin açılması ve yerel girişin tamamlanması.
-- Deneyin yürütülmesinin ve teslim hazırlığının koordinasyonu.
-- Bağımsız Rusça–Türkçe insan incelemesi için değerlendiricinin mevcut olduğunun doğrulanması.
+- Defined the project scope and submission priorities.
+- Enabled FLORES+ dataset access through a Hugging Face account and completed local authentication.
+- Coordinated experiment execution and submission preparation.
 
-Diğer ekip üyeleri kendi kimlik ve gerçek katkılarını ayrı dosyalarda yazacaktır.
+Other team members will document their own identities and contributions in separate files.

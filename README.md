@@ -1,5 +1,7 @@
 # Russian → Turkish: direct versus English pivot
 
+**Code license: [MIT](LICENSE).** See [third-party licenses and attribution](THIRD_PARTY_NOTICES.md) for the datasets and model.
+
 This project compares Russian → Turkish translation with Russian → English →
 Turkish translation using the same NLLB checkpoint. It measures whether the
 English intermediate preserves or loses source meaning.
