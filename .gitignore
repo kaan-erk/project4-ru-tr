@@ -7,7 +7,7 @@ results/
 !results/.gitkeep
 
 # Local handoff and coordination notes
-/CODEX_HANDOFF.md
+/*_HANDOFF.md
 /YOL_HARITASI.md
 .env
 .env.*
