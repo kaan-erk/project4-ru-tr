@@ -1,0 +1,17 @@
+{
+  "provider": "OpenAI",
+  "model_family": "GPT-6",
+  "exact_snapshot": "not exposed",
+  "date": "2026-12-13",
+  "contexts": 3,
+  "items_per_context": 100,
+  "round1": "Source + blind candidates",
+  "round2": "Source + swapped candidates",
+  "round3": "Source + candidates + reference",
+  "methodology": "Each prompt individually reviewed; source-span evidence recorded; no human labels generated",
+  "limitations": [
+    "Same model family, separate contexts",
+    "Exact snapshot and sampling settings not exposed",
+    "Human calibration pending"
+  ]
+}

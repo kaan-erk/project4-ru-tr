@@ -1,0 +1,11 @@
+{
+  "repository": "openlanguagedata/flores_plus",
+  "revision": "286d1e920e5ad8cf3a5bbbb5baac111d13d082de",
+  "splits": {
+    "dev": 997,
+    "devtest": 1012
+  },
+  "license": "CC BY-SA 4.0",
+  "sha256_dev_csv": "cfa6a38474699a48ce09e1aab25a183016f9fe0f4eedade4298fe914792f663d",
+  "sha256_devtest_csv": "8494c61e1613cb017bc5e87b6aaa5041bae3a6e9343080b8d288be84a5fe56c9"
+}

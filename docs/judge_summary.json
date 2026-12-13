@@ -1,0 +1,29 @@
+{
+  "direction": "rus_Cyrl->tur_Latn",
+  "items": 100,
+  "human_evaluation_status": "pending; not inferred from LLM votes",
+  "cohen_kappa": null,
+  "swap_conflicts": 13,
+  "reference_round_conflicts": 13,
+  "round1": {
+    "direct": 36,
+    "pivot": 38,
+    "tie": 26,
+    "review": 0,
+    "coverage": 1.0
+  },
+  "round2": {
+    "direct": 40,
+    "pivot": 41,
+    "tie": 19,
+    "review": 0,
+    "coverage": 1.0
+  },
+  "round3": {
+    "direct": 38,
+    "pivot": 43,
+    "tie": 19,
+    "review": 0,
+    "coverage": 1.0
+  }
+}

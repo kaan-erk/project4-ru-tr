@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/flores/
+results/
+!results/.gitkeep
+
+# Local handoff and coordination notes
+/CODEX_HANDOFF.md
+/YOL_HARITASI.md
+.env
+.env.*
+!.env.example

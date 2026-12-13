@@ -1,0 +1,13 @@
+torch==2.11.0+cu128
+transformers==4.57.6
+sentencepiece==0.2.3
+sacrebleu==2.6.0
+scikit-learn==1.9.1
+datasets==4.8.5
+huggingface_hub==0.36.2
+tokenizers==0.22.2
+numpy==2.5.5
+pyarrow==26.0.1
+pandas==3.1.2
+regex==2026.11.19
+safetensors==0.8.0

@@ -1,0 +1,19 @@
+{
+  "direction": "rus_Cyrl->tur_Latn",
+  "count": 1012,
+  "translations_sha256": "6419f2c2a5b49b8679b7615b05e718b367abbda66a28ab4612899be5cd7f90bc",
+  "empty_prediction_counts": {
+    "direct": 1,
+    "pivot": 0
+  },
+  "direct": {
+    "corpus_bleu": 13.582607517022728,
+    "corpus_chrf2_plus_plus": 43.13578894308437
+  },
+  "pivot": {
+    "corpus_bleu": 14.553443443235123,
+    "corpus_chrf2_plus_plus": 44.07412964396288
+  },
+  "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0"
+}

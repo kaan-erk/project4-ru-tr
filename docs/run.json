@@ -1,0 +1,58 @@
+{
+  "checkpoint": "facebook/nllb-200-distilled-600M",
+  "input_sha256": "8494c61e1613cb017bc5e87b6aaa5041bae3a6e9343080b8d288be84a5fe56c9",
+  "input_count": 1012,
+  "limit": null,
+  "seed": 42,
+  "direction": "rus_Cyrl->tur_Latn",
+  "num_beams": 4,
+  "do_sample": false,
+  "max_new_tokens": 512,
+  "max_source_tokens": 512,
+  "threads": 4,
+  "batch_size": 2,
+  "generation_limit_policy": "retain and explicitly report cap hits",
+  "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "device": "cuda",
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "sentencepiece": "0.2.3",
+    "huggingface_hub": "0.36.2"
+  },
+  "input": "data/flores/devtest.csv",
+  "date_utc": "2026-12-13T18:27:50.925166+00:00",
+  "completed_count": 1012,
+  "status": "complete",
+  "generation_limit_hits": [
+    {
+      "id": "devtest-546",
+      "stage": "direct",
+      "limit": 512
+    },
+    {
+      "id": "devtest-787",
+      "stage": "direct",
+      "limit": 512
+    },
+    {
+      "id": "devtest-842",
+      "stage": "direct",
+      "limit": 512
+    }
+  ],
+  "execution_batch_changes": [
+    {
+      "after_completed_rows": 544,
+      "previous": 8,
+      "new": 2,
+      "reason": "Explicit execution-memory adjustment; decoding unchanged"
+    }
+  ],
+  "empty_output_hits": [
+    {
+      "id": "devtest-842",
+      "stage": "direct"
+    }
+  ]
+}
