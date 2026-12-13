@@ -1,0 +1,50 @@
+{
+  "n": 1012,
+  "samples": 5000,
+  "seed": 12345,
+  "resampling_unit": "paired sentence IDs",
+  "analysis": "Exploratory post-hoc paired bootstrap; no decoding changes or item exclusion",
+  "translations_sha256": "6419f2c2a5b49b8679b7615b05e718b367abbda66a28ab4612899be5cd7f90bc",
+  "metrics": {
+    "BLEU": {
+      "direct": 13.582607517022728,
+      "pivot": 14.553443443235123,
+      "delta": 0.9708359262123949,
+      "delta_percentile_ci95": [
+        0.3092899224100792,
+        1.657367332759068
+      ],
+      "paired_bootstrap_p": 0.002599480103979204,
+      "direct_ci95": [
+        12.720864955244494,
+        14.429179135066256
+      ],
+      "pivot_ci95": [
+        13.627303188591803,
+        15.48637288924021
+      ]
+    },
+    "chrF++": {
+      "direct": 43.13578894308437,
+      "pivot": 44.07412964396288,
+      "delta": 0.9383407008785056,
+      "delta_percentile_ci95": [
+        0.33634243011474607,
+        1.541326904296875
+      ],
+      "paired_bootstrap_p": 0.0021995600879824036,
+      "direct_ci95": [
+        42.37319459915161,
+        43.906302547454835
+      ],
+      "pivot_ci95": [
+        43.292339134216306,
+        44.86600713729858
+      ]
+    }
+  },
+  "signatures": {
+    "BLEU": "nrefs:1|bs:5000|seed:12345|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "chrF2++": "nrefs:1|bs:5000|seed:12345|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0"
+  }
+}
