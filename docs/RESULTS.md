@@ -50,11 +50,11 @@ This is sentence-level resampling, without a separate model of within-article de
 | 2 | 40 | 41 | 19 | 0 | 100% |
 | 3 | 38 | 43 | 19 | 0 | 100% |
 
-Round 1 shows the source and blind A/B candidates. Round 2 swaps A/B in a fresh context. Round 3 adds the reference. Choices and source-span evidence are preserved. Names, roles, numbers, negation, dates and commitments are the substantive criteria.
+Round 1 shows the source and blind A/B candidates. Round 2 swaps A/B in a fresh context. Round 3 adds the reference. Round 3 retains the original round-1 A/B order and warns that the reference may itself contain errors. Choices and source-span evidence are preserved. Names, roles, numbers, negation, dates and commitments are the substantive criteria.
 
 There are 13 swap conflicts and 13 reference-round conflicts, with 9 shared items: **17 distinct conflicts**. They are flagged in `CONFLICT_REVIEW.md` and the private adjudication queue. Independent bilingual adjudications completed: **0**. The automated inspection notes do not count as human adjudication.
 
-The three contexts use one GPT-6 model family. They are not three different vendors or independent samples. The exact model snapshot and sampling controls were not exposed, limiting judge reproducibility. Confidence values are subjective and uncalibrated.
+Decision changes reflect context, ordering and reference sensitivity; they are not a causal estimate of pure position bias. The three contexts use one GPT-6 model family. They are not three different vendors or independent samples. The exact model snapshot and sampling controls were not exposed, limiting judge reproducibility. Confidence values are subjective and uncalibrated.
 
 ## Problems encountered and responses
 
@@ -93,6 +93,10 @@ A blind 100-item form remains available privately if a genuine reviewer becomes 
 - Run tables: reconstructed from saved metadata and announcement requirements. Exact lecture-template compliance has not been checked because those slides were not supplied.
 - Team identity: NL Pioneers. Other members document their own contributions.
 - Optional reverse direction, training/adapters and multi-vendor council are not claimed.
+
+## Reverse-direction limitation
+
+Turkish-to-Russian was not run. Its route ranking could differ because Turkish leaves gender unspecified in pronouns and Russian requires additional grammatical choices. This is a linguistic motivation for future testing, not an observed reverse-direction result.
 
 ## Sources
 

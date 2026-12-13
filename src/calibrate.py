@@ -54,7 +54,7 @@ def main():
             raise ValueError(f"Incomplete/invalid decisions for {key}")
         c1, c2, c3 = (canonical(c, m, f"round{i}") for i, c in enumerate(choices, 1))
         hc = canonical(h, m, "round1")
-        conflict = c1 != c2 or (c3 != "review" and c1 != c3)
+        conflict = ("review" not in (c1, c2) and c1 != c2) or ("review" not in (c1, c3) and c1 != c3)
         if hc != "review" and c1 != "review":
             y_human.append(hc)
             y_judge.append(c1)
@@ -74,8 +74,8 @@ def main():
               "cohen_kappa_on_joint_decisions":
                   float(cohen_kappa_score(y_human, y_judge, labels=["direct", "pivot", "tie"]))
                   if decided >= 2 else None,
-              "swap_conflicts": sum(d["judge_round1"] != d["judge_round2"] for d in details),
-              "reference_round_conflicts": sum(d["judge_round1"] != d["judge_round3"] for d in details)}
+              "swap_conflicts": sum("review" not in (d["judge_round1"], d["judge_round2"]) and d["judge_round1"] != d["judge_round2"] for d in details),
+              "reference_round_conflicts": sum("review" not in (d["judge_round1"], d["judge_round3"]) and d["judge_round1"] != d["judge_round3"] for d in details)}
     kappa = result['cohen_kappa_on_joint_decisions']
     if kappa is not None and not math.isfinite(kappa):
         result['cohen_kappa_on_joint_decisions'] = None
