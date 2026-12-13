@@ -36,8 +36,8 @@ def main():
             if {m.get(f'round{number}_A'), m.get(f'round{number}_B')} != {'direct', 'pivot'}:
                 raise ValueError(f'Invalid mapping: {key}')
             item[f'round{number}'] = canonical(choice, m, f'round{number}')
-        item['swap_conflict'] = item['round1'] != item['round2']
-        item['reference_conflict'] = item['round1'] != item['round3']
+        item['swap_conflict'] = 'review' not in (item['round1'], item['round2']) and item['round1'] != item['round2']
+        item['reference_conflict'] = 'review' not in (item['round1'], item['round3']) and item['round1'] != item['round3']
         items.append(item)
     result = dict(direction=next(iter(translations.values()))['direction'], items=len(items),
                   human_evaluation_status='pending; not inferred from LLM votes',

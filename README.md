@@ -6,6 +6,15 @@ This project compares Russian → Turkish translation with Russian → English �
 Turkish translation using the same NLLB checkpoint. It measures whether the
 English intermediate preserves or loses source meaning.
 
+
+## Motivation and data scarcity
+
+Direct `rus_Cyrl -> tur_Latn` translation serves Russian-speaking readers who need
+Turkish public, general, and news-style information without relying on English output.
+FLORES+ evaluates general/news-style multilingual sentences, while domain-specific
+direct parallel corpora such as OPUS Infopankki (`ru-tr`, 42,587 published train pairs)
+are much smaller than English-pivoted resources (`ru-en` and `en-tr`).
+
 ## Experimental design
 
 | Setting | Value |

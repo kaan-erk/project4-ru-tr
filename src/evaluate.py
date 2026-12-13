@@ -1,8 +1,11 @@
 """Compute corpus BLEU and chrF on exactly the paired translation rows."""
 import argparse
+import re
 
 from common import read_csv, validate_translation_rows, write_json
 from checkpoint import input_digest, require_complete
+
+CYRILLIC_RE = re.compile(r"[\u0400-\u04FF]")
 
 
 def main():
@@ -15,11 +18,18 @@ def main():
     rows = validate_translation_rows(read_csv(args.input))
     require_complete(args.input, len(rows))
     refs = [r["reference"] for r in rows]
+    direction = rows[0]["direction"]
+    target_lang = direction.split("->", 1)[-1]
     metric_bleu, metric_chrf = BLEU(), CHRF(word_order=2)
-    result = {"direction": rows[0]["direction"], "count": len(rows),
+    result = {"direction": direction, "count": len(rows),
               "translations_sha256": input_digest(args.input)}
-    result['empty_prediction_counts'] = {route: sum(not r[route].strip() for r in rows)
-                                         for route in ('direct', 'pivot')}
+    result["empty_prediction_counts"] = {route: sum(not r[route].strip() for r in rows)
+                                         for route in ("direct", "pivot")}
+    result["cyrillic_leakage_counts"] = {
+        route: (sum(bool(CYRILLIC_RE.search(r[route])) for r in rows)
+                if "Cyrl" not in target_lang else 0)
+        for route in ("direct", "pivot")
+    }
     for route in ("direct", "pivot"):
         hypotheses = [r[route] for r in rows]
         result[route] = {"corpus_bleu": metric_bleu.corpus_score(hypotheses, [refs]).score,

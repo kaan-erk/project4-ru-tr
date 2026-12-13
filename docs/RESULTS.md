@@ -9,6 +9,15 @@ Tam 1.012 FLORES+ test cümlesinde pivotun BLEU puanı doğrudan rotadan 0.9708,
 | Doğrudan | 13.5826 | 43.1358 | 1.012 |
 | İngilizce pivot | 14.5534 | 44.0741 | 1.012 |
 
+
+## Kapsam ve paralel veri kıtlığı
+
+`rus_Cyrl -> tur_Latn` yönü, İngilizce çıktıya bağlı kalmadan genel ve haber niteliğindeki
+metinleri Türkçe okuması gereken kullanıcıları hedefler. FLORES+ genel/haber tarzı çok dilli
+cümleleri ölçer; doğrudan `ru-tr` paralel kaynakları (örneğin OPUS Infopankki `ru-tr`
+eğitim bölümündeki 42.587 yayımlanmış cümle çifti) İngilizce merkezli (`ru-en` ve `en-tr`)
+derlemlere kıyasla sınırlıdır.
+
 ## Deney yöntemi
 
 - Aynı NLLB-200 distilled 600M ağırlıkları kullanıldı. Doğrudan rota bir, pivot rota iki model çağrısı yapar.
@@ -32,6 +41,9 @@ Her tur ayrı bir model bağlamında yürütüldü. İlk tur kaynak ve A/B adayl
 | 1 | 36 | 38 | 26 | 0 | 100% |
 | 2 | 40 | 41 | 19 | 0 | 100% |
 | 3 | 38 | 43 | 19 | 0 | 100% |
+
+3. tur, 2. turdaki ters çevrilmiş sırayı değil 1. turun A/B sırasını korur ve
+referansın hatalı olabileceği uyarısıyla birlikte referansı ekler.
 
 A/B ters çevirme turunda 13/100, referans eklenen turda 13/100 karar değişti. Bu sayılar bağlam, sıralama ve referans duyarlılığını gösterir; tek başına saf konum yanlılığının nedensel ölçümü değildir.
 
@@ -66,6 +78,16 @@ Tamamlanan form yerel projede `results/judge_human_blind.csv` olarak kaydedildi�
 ```
 
 Kappa tur 1 ile insanın ikisinin de karar verdiği direct/pivot/tie öğelerinde hesaplanır. Çekimserler dışlanır ve kapsama ayrıca sunulur. Tanımsız kappa null olarak kaydedilir.
+
+
+## Ters yön değerlendirmesi (`tr → ru`)
+
+Yön `tur_Latn -> rus_Cyrl` olarak tersine çevrildiğinde kazanan rota değişebilir.
+Türkçe cinsiyetsiz zamir (`o`) ve eklemeli morfoloji kullandığından, Rusça üretiminde
+gramatikal cinsiyet, fiil görünüşü (bitmiş/bitmemiş) ve hal eklerinin kaynakta açık
+olmayan bağlamdan çözülmesi gerekir. İngilizce ara dili bazı sözcük anlamlarını
+netleştirebilse de İngilizce de Rusça morfolojiyi eksik belirttiği için iki aşamalı
+çeviride hata birikimi artabilir.
 
 ## Kaynaklar
 
